@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "kind": "curated_experiment_summary",
+  "experiment_date": "2026-11-24",
+  "status_snapshot": "2026-11-26T15:20:00+08:00",
+  "model": "gemma-4-31b-it-qat-w4a16-ct",
+  "training": {
+    "hyperparameters": {
+      "r": 32,
+      "lora_alpha": 64,
+      "lr": 3e-05,
+      "beta": 0.1,
+      "sft_weight": 0.2,
+      "epochs": 2,
+      "grad_accum": 8,
+      "max_grad_norm": 0.3,
+      "use_ref": true,
+      "chunk_size": 128,
+      "seed": 42,
+      "save_on_cpu": false,
+      "save_on_cpu_pin": false,
+      "sdpa_backend": "auto",
+      "save_every_steps": 1
+    },
+    "modules": 350,
+    "trainable_parameters": 227328000,
+    "target_modules": [
+      "q_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "training_pairs": 31,
+    "validation_pairs": 9,
+    "training_tasks": 15,
+    "validation_tasks": 2,
+    "validation_pairs_from_single_task": 8,
+    "optimizer": "AdamW8bit",
+    "optimizer_updates": 8,
+    "elapsed_seconds": 7892.74,
+    "preference_wins": [
+      7,
+      8,
+      8
+    ],
+    "preference_metric": "raw supervised log-probability chosen minus rejected > 0; not task success",
+    "final_31b_fresh_session_resume_tested": false
+  },
+  "six_tool_two_task": {
+    "budget": {
+      "timeout_seconds": 60,
+      "max_tool_calls": 28,
+      "max_time_minutes": 7,
+      "max_turns": 50
+    },
+    "rows": [
+      {
+        "arm": "base",
+        "task": "rich_3882",
+        "resolved": true,
+        "exit": 0,
+        "calls": 22,
+        "llm_calls": 24,
+        "seconds": 135.45,
+        "bytes": 503
+      },
+      {
+        "arm": "lora",
+        "task": "rich_3882",
+        "resolved": true,
+        "exit": 0,
+        "calls": 17,
+        "llm_calls": 19,
+        "seconds": 204.32,
+        "bytes": 503
+      },
+      {
+        "arm": "lora",
+        "task": "fastapi_14794",
+        "resolved": true,
+        "exit": 0,
+        "calls": 17,
+        "llm_calls": 20,
+        "seconds": 182.61,
+        "bytes": 791
+      },
+      {
+        "arm": "base",
+        "task": "fastapi_14794",
+        "resolved": true,
+        "exit": 0,
+        "calls": 19,
+        "llm_calls": 22,
+        "seconds": 236.35,
+        "bytes": 791
+      }
+    ],
+    "aggregate": {
+      "base": {
+        "tasks": 2,
+        "raw_resolved": 2,
+        "tool_calls": 41,
+        "seconds": 371.8
+      },
+      "lora": {
+        "tasks": 2,
+        "raw_resolved": 2,
+        "tool_calls": 34,
+        "seconds": 386.93
+      }
+    }
+  },
+  "four_task_three_arm": {
+    "budget": {
+      "max_time_minutes": 7,
+      "max_tool_calls": 28,
+      "max_turns": 50,
+      "timeout_seconds": 60
+    },
+    "order": [
+      [
+        "original",
+        "fixed_base",
+        "fixed_lora"
+      ],
+      [
+        "fixed_base",
+        "fixed_lora",
+        "original"
+      ],
+      [
+        "fixed_lora",
+        "original",
+        "fixed_base"
+      ],
+      [
+        "fixed_lora",
+        "fixed_base",
+        "original"
+      ]
+    ],
+    "rows": [
+      {
+        "arm": "original",
+        "task": "rich_2725",
+        "resolved": true,
+        "exit": 0,
+        "calls": 11,
+        "llm_calls": 13,
+        "seconds": 107.72,
+        "bytes": 609
+      },
+      {
+        "arm": "fixed_base",
+        "task": "rich_2725",
+        "resolved": true,
+        "exit": 0,
+        "calls": 7,
+        "llm_calls": 9,
+        "seconds": 109.01,
+        "bytes": 1099
+      },
+      {
+        "arm": "fixed_lora",
+        "task": "rich_2725",
+        "resolved": true,
+        "exit": 0,
+        "calls": 15,
+        "llm_calls": 17,
+        "seconds": 126.65,
+        "bytes": 609
+      },
+      {
+        "arm": "fixed_base",
+        "task": "fastapi_14246",
+        "resolved": false,
+        "exit": 2,
+        "calls": 28,
+        "llm_calls": 31,
+        "seconds": 308.88,
+        "bytes": 1157
+      },
+      {
+        "arm": "fixed_lora",
+        "task": "fastapi_14246",
+        "resolved": false,
+        "exit": 2,
+        "calls": 28,
+        "llm_calls": 30,
+        "seconds": 395.77,
+        "bytes": 0
+      },
+      {
+        "arm": "original",
+        "task": "fastapi_14246",
+        "resolved": false,
+        "exit": 2,
+        "calls": 28,
+        "llm_calls": 30,
+        "seconds": 274.47,
+        "bytes": 1134
+      },
+      {
+        "arm": "fixed_lora",
+        "task": "rich_3296",
+        "resolved": false,
+        "exit": 1,
+        "calls": 28,
+        "llm_calls": 30,
+        "seconds": 282.08,
+        "bytes": 540
+      },
+      {
+        "arm": "original",
+        "task": "rich_3296",
+        "resolved": false,
+        "exit": 1,
+        "calls": 19,
+        "llm_calls": 21,
+        "seconds": 178.84,
+        "bytes": 504
+      },
+      {
+        "arm": "fixed_base",
+        "task": "rich_3296",
+        "resolved": false,
+        "exit": 1,
+        "calls": 22,
+        "llm_calls": 24,
+        "seconds": 221.73,
+        "bytes": 504
+      },
+      {
+        "arm": "fixed_lora",
+        "task": "fastapi_11194",
+        "resolved": true,
+        "exit": 0,
+        "calls": 28,
+        "llm_calls": 31,
+        "seconds": 215.76,
+        "bytes": 762
+      },
+      {
+        "arm": "fixed_base",
+        "task": "fastapi_11194",
+        "resolved": true,
+        "exit": 0,
+        "calls": 23,
+        "llm_calls": 25,
+        "seconds": 315.63,
+        "bytes": 1007
+      },
+      {
+        "arm": "original",
+        "task": "fastapi_11194",
+        "resolved": false,
+        "exit": 1,
+        "calls": 28,
+        "llm_calls": 33,
+        "seconds": 204.05,
+        "bytes": 0
+      }
+    ],
+    "aggregate": {
+      "fixed_base": {
+        "tasks": 4,
+        "raw_resolved": 2,
+        "tool_calls": 80,
+        "seconds": 955.25
+      },
+      "fixed_lora": {
+        "tasks": 4,
+        "raw_resolved": 2,
+        "tool_calls": 99,
+        "seconds": 1020.26
+      },
+      "original": {
+        "tasks": 4,
+        "raw_resolved": 1,
+        "tool_calls": 86,
+        "seconds": 765.08
+      }
+    },
+    "scope": "one run per arm and task; small single-file tasks in Rich and FastAPI",
+    "verifier_notes": {
+      "fastapi_14246": "Initial collection failed without inline_snapshot. Frozen-patch revalidation with real dependencies: reference 15 passed; baseline and all candidates failed. Raw exit codes above retain the initial run.",
+      "rich_3296": "Reference and all candidates passed the target test but shared four remaining old failures. Not a reliable full-task discriminator; raw resolved counts retained."
+    }
+  },
+  "public_submissions": [
+    {
+      "version": 7,
+      "submission": 58725006,
+      "status": "COMPLETE",
+      "score": 0.15
+    },
+    {
+      "version": 8,
+      "submission": 58826435,
+      "status": "COMPLETE",
+      "score": 0.13
+    },
+    {
+      "version": 9,
+      "submission": 58921109,
+      "status": "PENDING",
+      "score": null
+    }
+  ],
+  "interpretation": [
+    "No demonstrated LoRA-only net gain in solved tasks.",
+    "V7 versus V8 changes both the reading interface and adapter.",
+    "V8 versus V9 holds the tool, prompt, sampling and budget configuration constant.",
+    "No small-model or edge-device training/deployment benchmark has been performed."
+  ],
+  "provenance": {
+    "type": "field-selected summary, not complete raw traces",
+    "training_report": "train_report.json",
+    "selection_report": "selection.json",
+    "paired_report": "ab2_final_20261124/collected/results/comparison.json",
+    "three_arm_report": "rangefix4_20261124a/collected/results/comparison.json",
+    "frozen_revalidation": "verify_inline_a/verification_report.json",
+    "raw_reports_in_this_repository": false
+  }
+}
